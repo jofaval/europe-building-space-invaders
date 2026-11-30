@@ -30,3 +30,9 @@ npm run dev
 La simulación usa pasos fijos independientes de la frecuencia del monitor. Canvas 2D compone fachadas en perspectiva, capas de paralaje, sprites y partículas sobre una ciudad pregenerada. Web Audio sintetiza la pieza original **Neon Skyline** y los efectos de disparos y explosiones, con volumen independiente para música y efectos.
 
 El escenario es una interpretación artística, no una reconstrucción cartográfica. Los gráficos y el audio se generan localmente; no se incluyen fotografías, capturas ni grabaciones del juego clásico. Las fuentes Jersey 10 y Space Grotesk se distribuyen con sus licencias SIL Open Font License en `public/fonts/`.
+
+## GitHub Pages
+
+Cada cambio en `main` ejecuta las pruebas y compila el juego. Si ambos pasos tienen éxito, GitHub Actions publica `dist/` en [el sitio de Valencia Invaders](https://jofaval.github.io/europe-building-space-invaders/).
+
+Para volver a desplegar la misma versión, abre **Actions → Desplegar en GitHub Pages → Run workflow** y selecciona `main`.
