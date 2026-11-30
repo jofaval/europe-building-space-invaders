@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Pilota sobre el Edificio Europa de Valencia en un arcade de naves con una ciudad en pixel art y banda sonora chiptune original.">
+  <title>Valencia Invaders · Arcade OS</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preload" href="./fonts/Jersey10-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-alien" viewBox="0 0 28 24"><path fill="currentColor" stroke="none" d="M5 1h3v3h3v3h6V4h3V1h3v3h-3v3h3v3h3v3h2v7h-3v-4h-3v5h-3v2h-4v-3h4v-3H9v3h4v3H9v-2H6v-5H3v4H0v-7h2v-3h3V7h3V4H5zm3 10v3h4v-3zm8 0v3h4v-3z" fill-rule="evenodd"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7.5 6h9c2.4 0 3.8 1.8 4.3 4.3l1 5.3c.6 3.7-2 5.3-4.4 2.8L15 16H9l-2.4 2.4C4.2 20.9 1.6 19.3 2.2 15.6l1-5.3C3.7 7.8 5.1 6 7.5 6Z"/><path d="M7.5 9v5M5 11.5h5m5-.5h.02m2.8 2h.02" stroke-linecap="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v5c0 3.5-2 6-5 6s-5-2.5-5-6zm0 2H3v2a4 4 0 0 0 4 4m10-6h4v2a4 4 0 0 1-4 4m-5 3v5m-4 2h8m-6-2h4"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20v-1a6.5 6.5 0 0 1 13 0v1z"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.3 7M4 3v7h7"/></symbol>
+    <symbol id="i-enter" viewBox="0 0 24 24"><path d="M19 5v9H5m5-5-5 5 5 5"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm12-1.5a6 6 0 0 1 0 9m2.5-12a9.5 9.5 0 0 1 0 15"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0 5 6m0-6-5 6"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-small" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m-6 12v-6h6M3 15h6v6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 9.5c0 5.2-7.5 12-7.5 12s-7.5-6.8-7.5-12a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="9.5" r="2.3"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 16 14"><path fill="currentColor" stroke="none" d="M2 0h4v2h4V0h4v2h2v5h-2v2h-2v2h-2v2H9v1H7v-1H6v-2H4V9H2V7H0V2h2z"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2m-11 4h8"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><ellipse cx="18" cy="16.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1.5.8-1.5 1.5-1.5 2.4m0 3h.02"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#consola" aria-label="Arcade OS: ir a la consola">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-alien"/></svg>
+        <span>ARCADE<span class="brand-os">OS</span></span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-item current" href="#consola" aria-current="page"><svg class="icon"><use href="#i-pad"/></svg>Sala de juego</a>
+        <button class="nav-item" data-open="records"><svg class="icon"><use href="#i-trophy"/></svg>Récords</button>
+      </nav>
+      <div class="header-end">
+        <span class="online micro"><i class="led"></i>SISTEMA EN LÍNEA</span>
+        <button class="icon-button settings" data-open="settings" title="Ajustes de la consola" aria-label="Ajustes de la consola"><svg class="icon"><use href="#i-tune"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap main" id="consola">
+    <section class="hero" aria-labelledby="game-title">
+      <div>
+        <div class="eyebrow"><span class="small-line"></span> ARCADE ORIGINAL <span class="slash">//</span> CARTUCHO 001</div>
+        <h1 id="game-title">VALENCIA <span>INVADERS</span></h1>
+        <p>Defiende el Edificio Europa de la invasión alienígena.</p>
+      </div>
+      <div class="tags"><span><svg class="icon"><use href="#i-user"/></svg>1 JUGADOR</span><span><svg class="icon"><use href="#i-cube"/></svg>ARCADE 2.5D</span></div>
+    </section>
+
+    <div class="console-grid">
+      <section class="game-column" aria-label="Consola del juego">
+        <div class="cabinet" id="cabinet">
+          <div class="monitor-head">
+            <div class="panel-label"><svg class="icon"><use href="#i-monitor"/></svg>MONITOR DE COMBATE</div>
+            <div class="signal"><span class="led"></span><span id="signal-text">EN ESPERA</span><span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <div class="screen" id="screen">
+            <canvas id="game" width="640" height="352" tabindex="0" aria-label="Campo de juego: nave sobre el Edificio Europa de Valencia. Flechas para moverte, espacio para disparar y P para pausar.">Necesitas un navegador compatible con Canvas para jugar.</canvas>
+            <div class="screen-glass" aria-hidden="true"></div>
+            <div class="viewfinder" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+            <div class="camera-label" aria-hidden="true"><i></i> CAM_01 <span>/</span> VLC</div>
+            <div class="screen-caption">
+              <span class="location-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+              <div><small>SECTOR 01</small><strong>Edificio Europa</strong></div>
+            </div>
+            <div class="screen-coords" aria-hidden="true">VALENCIA · ES <span>+</span></div>
+            <div class="screen-hud" id="screen-hud" hidden><span id="compact-score">000000</span><span id="compact-lives"></span></div>
+            <div id="overlay" class="overlay" hidden>
+              <div class="overlay-box">
+                <div class="eyebrow" id="overlay-kicker">SISTEMA EN PAUSA</div>
+                <h2 id="overlay-title">PAUSA</h2>
+                <p id="overlay-description"></p>
+                <button class="primary-button" id="overlay-action"><svg class="icon"><use href="#i-play"/></svg><span>Continuar</span></button>
+                <button class="overlay-link" id="overlay-exit">Terminar partida</button>
+              </div>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="action" class="primary-button"><svg class="icon"><use id="action-icon" href="#i-play"/></svg><span id="action-text">Iniciar partida</span><kbd id="action-key" aria-hidden="true">↵</kbd></button>
+            <div class="transport-right">
+              <button id="sound" class="sound-button" aria-label="Silenciar sonido" aria-pressed="true" title="Silenciar sonido (M)"><svg class="icon"><use id="sound-icon" href="#i-volume"/></svg><span>Sonido</span><i class="led"></i></button>
+              <span class="vr"></span>
+              <button id="fullscreen" class="icon-button" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg class="icon"><use id="full-icon" href="#i-full"/></svg></button>
+            </div>
+          </div>
+          <div class="touch-keys" aria-label="Controles táctiles">
+            <button data-touch="left" aria-label="Mover a la izquierda">←</button><button data-touch="right" aria-label="Mover a la derecha">→</button><button data-touch="fire"><svg class="icon"><use href="#i-target"/></svg>Disparar</button>
+          </div>
+        </div>
+        <div class="control-strip">
+          <span class="control-title"><svg class="icon"><use href="#i-keys"/></svg>CONTROLES</span>
+          <div class="key-guide"><span class="keys"><kbd>←</kbd><kbd>→</kbd></span>Mover</div>
+          <div class="key-guide"><kbd>Espacio</kbd>Disparar</div>
+          <div class="key-guide"><kbd>P</kbd>Pausa</div>
+          <button class="icon-button help" data-open="help" title="Cómo jugar" aria-label="Cómo jugar"><svg class="icon"><use href="#i-help"/></svg></button>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Información de la partida">
+        <section class="card telemetry">
+          <header class="card-head"><div class="card-title"><svg class="icon accent"><use href="#i-pulse"/></svg><h2>Panel de misión</h2></div><span class="card-code">HUD</span></header>
+          <div class="score-box">
+            <div class="micro">PUNTUACIÓN</div>
+            <strong class="score" id="score">000000</strong>
+            <div class="best-line"><span><svg class="icon"><use href="#i-trophy"/></svg>Récord local</span><strong id="best">000000</strong></div>
+          </div>
+          <div class="vitals">
+            <div><div class="micro">VIDAS</div><div class="hearts" id="hearts" aria-label="3 vidas"><svg class="heart"><use href="#i-heart"/></svg><svg class="heart"><use href="#i-heart"/></svg><svg class="heart"><use href="#i-heart"/></svg></div></div>
+            <div><div class="micro">OLEADA</div><div class="wave-value"><strong id="wave">01</strong><span>/ ∞</span></div></div>
+          </div>
+        </section>
+
+        <section class="card intel">
+          <header class="card-head"><div class="card-title"><svg class="icon accent"><use href="#i-target"/></svg><h2>Radar enemigo</h2></div><span class="card-code">INTEL</span></header>
+          <ul class="enemy-list">
+            <li><span class="sprite-tile scout"><canvas width="42" height="30" data-sprite="0" aria-hidden="true"></canvas></span><strong>Explorador</strong><span class="points">100 <small>PTS</small></span></li>
+            <li><span class="sprite-tile guard"><canvas width="42" height="30" data-sprite="1" aria-hidden="true"></canvas></span><strong>Centinela</strong><span class="points">200 <small>PTS</small></span></li>
+            <li><span class="sprite-tile elite"><canvas width="42" height="30" data-sprite="2" aria-hidden="true"></canvas></span><strong>Comandante</strong><span class="points">300 <small>PTS</small></span></li>
+          </ul>
+        </section>
+
+        <section class="track-card" aria-label="Banda sonora">
+          <div class="album" aria-hidden="true"><i></i><b></b></div>
+          <div class="track-copy"><span class="micro">BANDA SONORA</span><strong>Neon Skyline</strong></div>
+          <button id="track" class="track-button" title="Escuchar la banda sonora" aria-label="Escuchar la banda sonora" aria-pressed="false"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button>
+        </section>
+      </aside>
+    </div>
+    <footer><span><i class="led"></i> ARCADE OS <b>/</b> V.1.0</span><span class="footer-line"></span><span>HECHO PARA JUGAR <span class="footer-cross">✦</span></span></footer>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top"><span class="eyebrow"><span class="small-line"></span>ARCADE OS // CONSOLA</span><button class="icon-button" id="dismiss" aria-label="Cerrar"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <p class="sr-only" aria-live="polite" id="announcer"></p>
+  <div id="notice" role="status" hidden></div>
+  <noscript>Activa JavaScript para jugar a Valencia Invaders.</noscript>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
